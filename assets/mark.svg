@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#2058CB" role="img" aria-label="DyCoPart">
+  <style>
+    @media (prefers-color-scheme: dark) { svg { fill: #729FFF } }
+    @media (max-width: 24px) { path, circle { stroke: #2058CB; stroke-width: 2.5; stroke-linejoin: round } path[fill] { stroke: #F29215 } }
+    @media (max-width: 24px) and (prefers-color-scheme: dark) { path:not([fill]), circle { stroke: #729FFF } }
+  </style>
+  <circle cx="47" cy="17" r="9.4"/>
+  <path d="M41 30Q50 30 57 26C64 32 60 39 55 46Q50 51 48 57C42 56 39 53 40 48C42 41 44 36 41 30Z"/>
+  <path d="M60 24C71 18 78 12 86 4C90 0 96 5 92 10Q78 25 64 32Q64 28 60 24Z"/>
+  <path d="M39 55Q42 59 48 60L33 92Q31 97 27 97H21C18 97 17 94 20 92L25 89Z"/>
+  <path fill="#F29215" d="M37 31Q40 34 39 40L12 53C5 56 2 49 8 46Q23 40 34 32Q36 31 37 31Z"/>
+  <path fill="#F29215" d="M51 57C53 49 65 41 73 41C78 41 81 45 78 50L66 70C63 75 56 71 59 65L66 53C60 56 54 59 51 57Z"/>
+</svg>

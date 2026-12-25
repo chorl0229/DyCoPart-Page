@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DyCoPart: Dynamic Body-Part Coordination for Text-to-Motion Generation</title>
+  <meta name="description" content="DyCoPart learns how to group and coordinate body parts at each frame to generate 3D human motion from text. ICLR 2027.">
+  <link rel="canonical" href="https://chorl0229.github.io/DyCoPart-Page/">
+  <meta property="og:url" content="https://chorl0229.github.io/DyCoPart-Page/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="citation_title" content="DyCoPart: Dynamic Body-Part Coordination for Text-to-Motion Generation">
+  <meta name="citation_conference_title" content="ICLR 2027">
+  <meta name="citation_author" content="Xingzu Zhan">
+  <meta name="citation_author_institution" content="Shenzhen University">
+  <meta name="citation_author" content="Honghang Chen">
+  <meta name="citation_author_institution" content="ShanghaiTech University">
+  <meta name="citation_author_institution" content="Institute of Computing Technology, Chinese Academy of Sciences">
+  <meta name="citation_author" content="Chen Xie">
+  <meta name="citation_author_institution" content="Shenzhen University">
+  <meta name="citation_author" content="Qifeng Chen">
+  <meta name="citation_author_institution" content="The Ohio State University">
+  <meta name="citation_author" content="Genpei Zhang">
+  <meta name="citation_author_institution" content="University of Wisconsin–Madison">
+  <meta name="citation_author" content="Wenbo Wang">
+  <meta name="citation_author_institution" content="Shenzhen University">
+  <meta name="citation_author" content="Xiaochun Mai">
+  <meta name="citation_author_institution" content="Shenzhen University">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "DyCoPart: Dynamic Body-Part Coordination for Text-to-Motion Generation", "url": "https://chorl0229.github.io/DyCoPart-Page/", "image": "https://chorl0229.github.io/DyCoPart-Page/assets/social.png", "description": "DyCoPart learns how to group and coordinate body parts at each frame to generate 3D human motion from text. ICLR 2027.", "author": [{"@type": "Person", "name": "Xingzu Zhan", "affiliation": [{"@type": "Organization", "name": "Shenzhen University"}]}, {"@type": "Person", "name": "Honghang Chen", "affiliation": [{"@type": "Organization", "name": "ShanghaiTech University"}, {"@type": "Organization", "name": "Institute of Computing Technology, Chinese Academy of Sciences"}]}, {"@type": "Person", "name": "Chen Xie", "affiliation": [{"@type": "Organization", "name": "Shenzhen University"}]}, {"@type": "Person", "name": "Qifeng Chen", "affiliation": [{"@type": "Organization", "name": "The Ohio State University"}]}, {"@type": "Person", "name": "Genpei Zhang", "affiliation": [{"@type": "Organization", "name": "University of Wisconsin–Madison"}]}, {"@type": "Person", "name": "Wenbo Wang", "affiliation": [{"@type": "Organization", "name": "Shenzhen University"}]}, {"@type": "Person", "name": "Xiaochun Mai", "affiliation": [{"@type": "Organization", "name": "Shenzhen University"}]}], "sameAs": "https://openreview.net/forum?id=2A2H1qVcPt", "inLanguage": "en"}</script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DyCoPart · ICLR 2027">
+  <meta property="og:description" content="Dynamic Body-Part Coordination for Text-to-Motion Generation">
+  <meta property="og:image" content="https://chorl0229.github.io/DyCoPart-Page/assets/social.png">
+  <meta property="og:image:alt" content="DyCoPart and six frames of a person kneeling down">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="project.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body class="paper">
+  <header>
+    <h1>
+      <img class="project-logo" src="assets/dycopart.svg" alt="DyCoPart" width="484" height="100">
+      Dynamic <span>Body-Part</span> Coordination for <span>Text-to-Motion</span> Generation
+    </h1>
+    <div class="byline" id="byline">
+      <p id="authors"><span>Xingzu Zhan<sup>1</sup></span><span>Honghang Chen<sup>2,3</sup></span><span>Chen Xie<sup>1</sup></span><span>Qifeng Chen<sup>4</sup></span><span>Genpei Zhang<sup>5</sup></span><span>Wenbo Wang<sup>1</sup></span><span>Xiaochun Mai<sup>1,*</sup></span></p>
+      <p id="institutes"><span><sup>1</sup>Shenzhen University</span><span><sup>2</sup>ShanghaiTech University</span><span><sup>3</sup>Institute of Computing Technology, Chinese Academy of Sciences</span><span><sup>4</sup>The Ohio State University</span><span><sup>5</sup>University of Wisconsin–Madison</span></p>
+      <p id="corresponding">* Corresponding author</p>
+    </div>
+    <div class="logos" aria-label="Author affiliations">
+      <img class="szu" width="127" src="assets/logos/szu.png" alt="Shenzhen University">
+      <img class="shanghaitech" width="130" src="assets/logos/shanghaitech.svg" alt="ShanghaiTech University">
+      <img class="ict" width="196" src="assets/logos/ict.png" alt="Institute of Computing Technology, Chinese Academy of Sciences">
+      <img class="osu" width="162" src="assets/logos/osu.png" alt="The Ohio State University">
+      <img class="uw" width="130" src="assets/logos/uw.png" alt="University of Wisconsin–Madison">
+    </div>
+    <p class="venue">ICLR 2027</p>
+    <nav aria-label="Project resources">
+      <a data-arxiv aria-disabled="true" title="Preprint pending">arXiv</a>
+      <a data-openreview href="https://openreview.net/forum?id=2A2H1qVcPt">OpenReview</a>
+      <a data-repository aria-disabled="true" title="The code repository is currently private">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <figure class="examples">
+      <video id="preview" loop muted playsinline controls width="1096" height="364" src="assets/demo.mp4"
+             aria-label="DyCoPart generates kneeling, hand-to-knee contact, single-leg balance and a walking turn.">
+        Four text-conditioned motions.
+      </video>
+      <figcaption>Four motions generated by DyCoPart. <button type="button" id="play-preview" hidden>Play</button></figcaption>
+    </figure>
+
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <p>Text-to-motion (T2M) generation aims to synthesize realistic and physically plausible human motion sequences that are semantically consistent with natural-language descriptions. Despite substantial progress, existing T2M methods still face two key limitations. Holistic models tend to miss fine-grained local articulations, while fixed part-based models struggle to capture motion-dependent body coordination due to predefined body-part partitions.</p>
+      <p>To address these limitations, we propose DyCoPart, a dynamic coordinated part-aware framework for text-to-motion generation. DyCoPart first encodes joint-level kinematic dependencies with a lightweight graph module and softly routes joints into six dynamic parts under anatomical-prior guidance, producing part tokens that capture both fine-grained local dynamics and motion-dependent coordination. These part tokens are then processed by a shared spatial Part State Space Model, through which whole-body spatial structure is further modeled in the dynamic-part space. Based on the coordinated part representations, a directed causal coordination rectifier is introduced, where temporally causal cross-part messages are propagated among dynamic-part slots so that whole-body coherence can be recovered from corrupted or misaligned local dynamics. Experiments on HumanML3D and KIT-ML demonstrate strong quantitative performance, and coherence-level evaluations further show that DyCoPart generates more fine-grained, physically plausible, and globally coordinated whole-body motions.</p>
+    </section>
+
+    <section id="video">
+      <h2>Video comparisons</h2>
+      <figure>
+        <video id="comparison" controls playsinline preload="metadata" poster="assets/poster.jpg" width="1706" height="960"
+               aria-label="Comparison of MDM, MoMask, ParCo, SALAD and DyCoPart on the same text prompts">
+          <source src="assets/DyCoPart.mp4" type="video/mp4">
+          <track kind="captions" label="English" srclang="en" src="assets/captions.vtt">
+          The supplementary video requires MP4 playback.
+        </video>
+        <figcaption>
+          <div class="choices-inline" id="chapters" role="group" aria-label="Jump to a prompt" hidden>
+            <button data-seek="3.2">0:03 Kneel</button>
+            <button data-seek="10.2">0:10 Touch the knee</button>
+            <button data-seek="17.2">0:17 Balance</button>
+            <button data-seek="24.2">0:24 Walk and turn</button>
+          </div>
+          <p>The supplementary video provides prompt-matched comparisons with MDM, MoMask, ParCo, and SALAD to support inspection of motion continuity, local articulation, and inter-part coordination.</p>
+        </figcaption>
+      </figure>
+      <details>
+        <summary>Text prompts</summary>
+        <ol>
+          <li>A man raises both arms, then kneels down.</li>
+          <li>A person raises the left knee and touches it with the right hand.</li>
+          <li>A person balances on the left foot, raises the right knee upward, and stretches both arms out to the sides.</li>
+          <li>A man walks forward, turns to the left and then walks back in the direction he came.</li>
+        </ol>
+
+      </details>
+    </section>
+
+    <section id="results">
+      <h2>Benchmark results</h2>
+      <div class="choices-inline" role="group" aria-label="Choose a benchmark" id="datasets" hidden>
+        <button data-dataset="humanml3d" aria-controls="humanml3d" aria-pressed="true">HumanML3D</button>
+        <button data-dataset="kit" aria-controls="kit" aria-pressed="false">KIT-ML</button>
+      </div>
+      <table class="scores" id="humanml3d">
+        <caption>HumanML3D · Table 4</caption>
+        <thead>
+          <tr><th scope="col">Method</th><th scope="col">R@1 ↑</th><th scope="col">R@3 ↑</th><th scope="col">FID ↓</th><th scope="col">MM-Dist ↓</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">MDM</th><td>0.320</td><td>0.611</td><td>0.544</td><td>5.566</td></tr>
+          <tr><th scope="row">MoMask</th><td>0.521</td><td>0.807</td><td>0.045</td><td>2.958</td></tr>
+          <tr><th scope="row">ParCo</th><td>0.515</td><td>0.801</td><td>0.109</td><td>2.927</td></tr>
+          <tr><th scope="row">SALAD</th><td>0.581</td><td>0.857</td><td>0.076</td><td>2.649</td></tr>
+          <tr data-extra hidden><th scope="row">MotionDiffuse</th><td>0.491</td><td>0.782</td><td>0.630</td><td>3.113</td></tr>
+          <tr data-extra hidden><th scope="row">MLD</th><td>0.481</td><td>0.772</td><td>0.473</td><td>3.196</td></tr>
+          <tr data-extra hidden><th scope="row">T2M Mamba</th><td>0.506</td><td>0.793</td><td>0.068</td><td>3.034</td></tr>
+          <tr data-extra hidden><th scope="row">T2M-GPT</th><td>0.492</td><td>0.775</td><td>0.141</td><td>3.121</td></tr>
+          <tr data-extra hidden><th scope="row">MMM</th><td>0.504</td><td>0.794</td><td>0.080</td><td>2.998</td></tr>
+          <tr data-extra hidden><th scope="row">AttT2M</th><td>0.499</td><td>0.786</td><td>0.112</td><td>3.038</td></tr>
+          <tr data-extra hidden><th scope="row">MoGenTS</th><td>0.529</td><td>0.812</td><td>0.033</td><td>2.867</td></tr>
+          <tr data-extra hidden><th scope="row">Light-T2M</th><td>0.511</td><td>0.795</td><td>0.040</td><td>3.002</td></tr>
+          <tr data-extra hidden><th scope="row">LGTM</th><td>0.490</td><td>0.788</td><td>0.218</td><td>3.013</td></tr>
+          <tr data-extra hidden><th scope="row">HiSTF Mamba</th><td>0.537</td><td>0.813</td><td>0.039</td><td>2.884</td></tr>
+          <tr data-extra hidden><th scope="row">ParTY</th><td>0.550</td><td>0.836</td><td>0.035</td><td>2.779</td></tr>
+          <tr data-extra hidden><th scope="row">BiPO</th><td>0.523</td><td>0.809</td><td>0.030</td><td>2.880</td></tr>
+          <tr><th scope="row">Backbone</th><td>0.547</td><td>0.832</td><td>0.085</td><td>2.774</td></tr>
+          <tr><th scope="row">DyCoPart</th><td>0.565</td><td>0.848</td><td>0.041</td><td>2.682</td></tr>
+        </tbody>
+      </table>
+      <table class="scores" id="kit">
+        <caption>KIT-ML · Table 5</caption>
+        <thead>
+          <tr><th scope="col">Method</th><th scope="col">R@1 ↑</th><th scope="col">R@3 ↑</th><th scope="col">FID ↓</th><th scope="col">MM-Dist ↓</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">MDM</th><td>0.164</td><td>0.396</td><td>0.497</td><td>9.191</td></tr>
+          <tr><th scope="row">MoMask</th><td>0.433</td><td>0.781</td><td>0.204</td><td>2.779</td></tr>
+          <tr><th scope="row">ParCo</th><td>0.430</td><td>0.772</td><td>0.453</td><td>2.820</td></tr>
+          <tr><th scope="row">SALAD</th><td>0.477</td><td>0.828</td><td>0.296</td><td>2.585</td></tr>
+          <tr data-extra hidden><th scope="row">MotionDiffuse</th><td>0.417</td><td>0.739</td><td>1.954</td><td>2.958</td></tr>
+          <tr data-extra hidden><th scope="row">MLD</th><td>0.390</td><td>0.734</td><td>0.404</td><td>3.204</td></tr>
+          <tr data-extra hidden><th scope="row">T2M Mamba</th><td>0.437</td><td>0.784</td><td>0.195</td><td>2.756</td></tr>
+          <tr data-extra hidden><th scope="row">T2M-GPT</th><td>0.416</td><td>0.745</td><td>0.514</td><td>3.007</td></tr>
+          <tr data-extra hidden><th scope="row">MMM</th><td>0.404</td><td>0.744</td><td>0.316</td><td>2.977</td></tr>
+          <tr data-extra hidden><th scope="row">AttT2M</th><td>0.413</td><td>0.751</td><td>0.870</td><td>3.039</td></tr>
+          <tr data-extra hidden><th scope="row">MoGenTS</th><td>0.445</td><td>0.797</td><td>0.143</td><td>2.711</td></tr>
+          <tr data-extra hidden><th scope="row">Light-T2M</th><td>0.444</td><td>0.794</td><td>0.161</td><td>2.746</td></tr>
+          <tr data-extra hidden><th scope="row">HiSTF Mamba</th><td>0.458</td><td>0.798</td><td>0.217</td><td>2.737</td></tr>
+          <tr data-extra hidden><th scope="row">ParTY</th><td>0.449</td><td>0.804</td><td>0.155</td><td>2.694</td></tr>
+          <tr data-extra hidden><th scope="row">BiPO</th><td>0.444</td><td>0.803</td><td>0.164</td><td>2.658</td></tr>
+          <tr><th scope="row">Backbone</th><td>0.421</td><td>0.772</td><td>0.204</td><td>2.824</td></tr>
+          <tr><th scope="row">DyCoPart</th><td>0.438</td><td>0.797</td><td>0.185</td><td>2.719</td></tr>
+        </tbody>
+      </table>
+      <p class="note"><button id="more-methods" aria-expanded="false" aria-controls="humanml3d kit" hidden>Show all methods</button></p>
+      <p class="note">R@1 and R@3 measure text–motion retrieval. Lower FID and matching distance are better.
+        Tables 4 and 5 quote prior work. We evaluated the backbone and DyCoPart.</p>
+      <details id="ablations" hidden>
+        <summary>HumanML3D ablations</summary>
+        <div class="choices-inline" role="group" aria-label="Choose an ablation table">
+          <button data-view="modules" aria-pressed="true">Modules</button>
+          <button data-view="assignments" aria-pressed="false">Joint assignments</button>
+          <button data-view="edges" aria-pressed="false">Coordination</button>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Ablation results">
+          <table id="ablation"></table>
+        </div>
+        <p class="note" id="table-note" aria-live="polite"></p>
+      </details>
+    </section>
+
+    <section id="visualizations">
+      <h2>Visual comparisons</h2>
+      <div class="choices-inline" role="group" aria-label="Choose a comparison" id="figure-choices" hidden>
+        <button data-panel="contact" aria-controls="contact" aria-pressed="true">Balance and contact</button>
+        <button data-panel="turn" aria-controls="turn" aria-pressed="false">Jump and turn</button>
+        <button data-panel="heatmap" aria-controls="heatmap" aria-pressed="false">Joint routing</button>
+        <button data-panel="variants" aria-controls="variants" aria-pressed="false">Modules</button>
+        <button data-panel="perturbation" aria-controls="perturbation" aria-pressed="false">Noise</button>
+      </div>
+      <div id="panels" aria-live="polite">
+        <figure id="contact">
+          <button class="zoom" aria-haspopup="dialog"><img src="assets/comparison.png" alt="MDM, ParCo, MoMask and DyCoPart on two HumanML3D prompts." width="3234" height="1642" loading="lazy"></button>
+          <figcaption>Figure 3. The left column shows single-leg balance. The right column shows the right hand reaching for the left knee.</figcaption>
+        </figure>
+        <figure id="turn">
+          <button class="zoom" aria-haspopup="dialog"><img src="assets/jump-turn.jpg" alt="Four methods generating a jump from a squat and a turn with raised arms." width="1700" height="1064" loading="lazy"></button>
+          <figcaption>Figure 4. The two prompts describe a jump from a squat and a turn in place with raised arms.</figcaption>
+        </figure>
+        <figure id="heatmap">
+          <button class="zoom" aria-haspopup="dialog"><img src="assets/routing.jpg" alt="Joint-to-part weights at four poses during alternating knee lifts and a squat." width="2388" height="1316" loading="lazy"></button>
+          <figcaption>Figure 5. As the right elbow approaches the left knee, the routing weight from that knee to the right arm rises from 0.2769 to 0.3512. Each heatmap shows five parts and omits the root.</figcaption>
+        </figure>
+        <figure id="variants">
+          <button class="zoom" aria-haspopup="dialog"><img src="assets/modules.jpg" alt="Four kneeling sequences from the backbone, fixed parts, dynamic parts and full model." width="1700" height="1824" loading="lazy"></button>
+          <figcaption>Figure 6. The four models use the same kneeling prompt. Temporal and spatial coherence scores (TC and SC) refer to this example.</figcaption>
+        </figure>
+        <figure id="perturbation">
+          <button class="zoom" aria-haspopup="dialog"><img src="assets/noise.jpg" alt="Kneeling without and with the coordination module after noise injection." width="1700" height="1126" loading="lazy"></button>
+          <figcaption>Figure 7. Gaussian noise was added at sampling step 16. The top row omits DCCR and the bottom row uses it. TC and SC describe this example.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="method">
+      <h2>Method</h2>
+      <figure>
+        <button class="zoom" aria-haspopup="dialog"><img src="assets/architecture.png" width="1679" height="1100" loading="lazy" alt="DyCoPart groups joints dynamically and combines part-level features with whole-body context."></button>
+        <figcaption>Figure 2. Overview of the DyCoPart framework. The released benchmark models learn the assignments without the optional anatomical prior shown here.</figcaption>
+      </figure>
+      <p>A graph network predicts how much each joint contributes to each part. A shared state space model processes the parts, while a parallel branch models the whole body. The Directed Causal Coordination Rectifier (DCCR) uses this context to control which messages pass between parts from one frame to the next.</p>
+      <details id="routing">
+        <summary>How the assignments change during a turn</summary>
+        <p>As the person turns, the left arm contributes more to the torso and the left leg contributes more to the root. Table 11 shows the normalized weights for this example.</p>
+        <table>
+          <thead><tr><th scope="col">Assignment</th><th scope="col">Frame 50</th><th scope="col">Frame 100</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Left arm → torso</th><td>21%</td><td>29%</td></tr>
+            <tr><th scope="row">Left leg → root</th><td>16%</td><td>23%</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <dialog id="figure-dialog" aria-label="Enlarged figure">
+      <form method="dialog"><button aria-label="Close figure">Close ×</button></form>
+      <img alt="">
+    </dialog>
+    <section id="citation" hidden>
+      <h2>Citation</h2>
+      <pre id="bibtex"></pre>
+      <button id="copy">Copy BibTeX</button>
+    </section>
+  </main>
+  <footer>
+    The code repository is currently private. The comparison video comes from the original submission.
+  </footer>
+</body>
+</html>

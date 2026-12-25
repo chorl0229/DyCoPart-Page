@@ -1,0 +1,162 @@
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url(assets/fonts/dm-sans.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Plex Mono";
+  font-weight: 500;
+  font-display: swap;
+  src: url(assets/fonts/ibm-plex-mono.woff2) format("woff2");
+}
+:root {
+  --ink: #222427;
+  --blue: #155ea1;
+  --slate: #565e67;
+  --rule: #d5dae0;
+  --mono: "Plex Mono", monospace;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font: 17px/1.58 "DM Sans", Arial, sans-serif;
+}
+a, button, summary { color: var(--blue); cursor: pointer; text-decoration: none }
+button { border: 0; padding: 0; background: none; font: inherit }
+a:hover, .paper button:hover, summary:hover { text-decoration: underline; text-underline-offset: .18em }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px }
+p, h1, h2, figure, blockquote { margin: 0 }
+img, video { display: block; max-width: 100%; height: auto }
+pre { font: 14px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere }
+
+/* The project page follows the reading order of the paper. */
+.paper { width: min(840px, 100% - 40px); margin: auto }
+.paper header { margin: 29px auto 24px; text-align: center }
+.paper h1 {
+  font-size: clamp(21px, 3.5vw, 31px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.17;
+  text-wrap: balance;
+}
+.paper .project-logo { width: clamp(212px, 35vw, 302px); margin: 0 auto 13px }
+.paper h1 span { white-space: nowrap }
+#authors, #institutes { display: flex; flex-wrap: wrap; justify-content: center }
+#authors { max-width: 660px; margin: 17px auto 8px; gap: 2px 1.1em; font-size: 19px; font-weight: 500 }
+#authors span { white-space: nowrap }
+.byline sup { margin-inline: 2px; font-size: .68em; line-height: 0; vertical-align: super }
+#institutes { max-width: 630px; margin: auto; gap: 0 1.1em; font-size: 15px; color: var(--slate) }
+#institutes span { text-wrap: balance }
+#corresponding { color: var(--slate); font-size: 13px; margin: 4px auto 0 }
+.logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 15px auto 9px;
+}
+.logos img { object-fit: contain }
+.venue { margin: 6px 0 3px; font-size: 19px }
+nav a[aria-disabled] { color: #636972; text-decoration: none; cursor: default }
+nav, .choices-inline { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 1.35em }
+nav { font-size: 18px }
+.paper section { margin: 42px 0; scroll-margin-top: 20px }
+.paper h2 { margin-bottom: 16px; font-weight: 600; font-size: 27px; line-height: 1.25; text-align: center }
+.paper section > p, .paper details > p { max-width: 77ch; margin-inline: auto }
+.paper figure + p, #abstract p + p { margin-top: 18px }
+.paper main video, .paper main img { width: 100% }
+figcaption, .note, .paper footer { color: var(--slate); font-size: 15px; text-align: center }
+figcaption, .note { margin-top: 10px }
+.examples figcaption { margin-top: 6px }
+.choices-inline { margin: 10px 0 6px; font-size: 16px }
+.choices-inline :is([aria-current], [aria-pressed="true"]) { text-decoration: underline; text-underline-offset: .2em }
+details { margin-top: 14px; font-size: 16px }
+summary { width: fit-content; margin: auto; text-align: center }
+details[open] summary { margin-bottom: 14px }
+details ol { padding-left: 1.6em }
+table {
+  width: min(100%, 710px);
+  margin: 14px auto 0;
+  border-collapse: collapse;
+  border-block: 1px solid var(--ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+th, td { padding: .45em .6em }
+th { font-weight: 500 }
+th:first-child { text-align: left }
+thead { border-bottom: 1px solid var(--rule) }
+thead th { white-space: nowrap; font-weight: 600 }
+.table-scroll { overflow-x: auto }
+#ablation tbody tr:last-child > * { border-top: 1px solid var(--rule); font-weight: 600 }
+.paper footer { border-top: 1px solid var(--rule); padding: 20px 0 36px; text-wrap: pretty }
+@media (max-width: 650px) {
+  .paper { width: calc(100% - 32px); font-size: 16px }
+  .paper header { margin: 32px 0 22px }
+  .paper h1 br { display: none }
+  .venue { margin: 8px 0 3px; font-size: 18px }
+  nav, .choices-inline { gap: .25em 1em; font-size: 15px }
+  .paper h2 { font-size: 23px; margin-bottom: 12px }
+  .paper section { margin: 30px 0 }
+  figcaption, .note, .paper footer { font-size: 14px }
+  table { font-size: clamp(12px, 3.6vw, 15px) }
+  th, td { padding: .55em .25em }
+  #ablation { min-width: 490px }
+}
+@media (max-width: 365px) {
+  nav { gap: .15em .75em; font-size: 14px }
+  .paper h1 { font-size: 24px }
+  .paper { width: calc(100% - 24px) }
+}
+
+/* Tables 4 and 5 and the corresponding qualitative comparisons. */
+#datasets:not([hidden]) ~ .scores caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.scores tbody tr:last-child > * { border-top: 1px solid var(--rule); font-weight: 700 }
+.scores td, .scores th { font-variant-numeric: tabular-nums }
+#figure-choices { margin-bottom: 18px; font-size: 16px }
+#panels figure { margin: 16px auto }
+#panels figcaption { max-width: 76ch; margin-inline: auto }
+button.zoom { display: block; width: 100%; cursor: zoom-in }
+#figure-dialog { padding: 0; border: 0; max-height: 94vh; max-width: 96vw; background: white }
+#figure-dialog::backdrop { background: rgb(0 0 0 / .62) }
+#figure-dialog form { text-align: right; padding: 7px 14px; position: sticky; top: 0; background: white }
+#figure-dialog img { width: auto; max-height: 84vh; cursor: zoom-in; margin: auto }
+#figure-dialog.actual-size img { max-width: none; max-height: none; cursor: zoom-out }
+@media (max-width: 864px) {
+  .logos { max-width: 570px; gap: 6px 20px }
+}
+@media (max-width: 729px) {
+  #authors { font-size: 17px }
+  #institutes { font-size: 14px }
+}
+@media (max-width: 555px) {
+  #authors { gap: 2px .85em; font-size: 16px }
+  #institutes { flex-direction: column; line-height: 1.45 }
+  .logos { gap: 6px 11px; margin: 10px auto; max-width: 420px }
+  .logos img { max-width: 25% }
+  .logos .osu { max-width: 34% }
+  .logos .ict { max-width: 42% }
+  .logos .uw { max-width: 30% }
+  .paper header { margin-top: 20px }
+  .paper h1 { font-size: clamp(17px, 5.5vw, 21px) }
+  .paper .project-logo { margin-bottom: 10px }
+}
+#variants { max-width: 590px }
+@media (max-width: 500px) {
+  .scores { font-size: clamp(12px, 3.35vw, 15px) }
+  .scores th:first-child { width: 28%; overflow-wrap: anywhere }
+  #figure-choices { font-size: 14px }
+  .paper nav { display: grid; grid-template-columns: repeat(3, max-content); margin-inline: auto; column-gap: 1.6em }
+}

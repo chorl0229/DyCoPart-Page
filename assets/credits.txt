@@ -1,0 +1,13 @@
+DyCoPart project page
+
+The website uses DM Sans and IBM Plex Mono under the SIL Open Font License. See the included license files in fonts/.
+
+Institutional logos
+
+The marks on the project page identify the authors’ affiliations. Each belongs to its respective institution and is outside the code license. Use of these marks does not imply institutional endorsement.
+
+- [Shenzhen University](https://en.szu.edu.cn/images/blacklogo.png)
+- [ShanghaiTech University](https://www.shanghaitech.edu.cn/_upload/tpl/01/46/326/template326/images/logo_red.svg)
+- [Institute of Computing Technology, Chinese Academy of Sciences](https://www.ict.ac.cn/images/header_ict.png)
+- [The Ohio State University](https://www.osu.edu/assets/web/logo-web/1.1.0/osu-web-header-horiz.png)
+- [University of Wisconsin–Madison](https://brand.wisc.edu/resource/uw-institutional-logos-for-web-digital-use/)
