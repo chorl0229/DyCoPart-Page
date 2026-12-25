@@ -1,6 +1,6 @@
 // Use the paper URL once the preprint is public. Author order determines affiliation numbers.
 window.DYCOPART = {
-  "repository": "",
+  "repository": "https://github.com/chorl0229/DyCoPart",
   "openreview": "https://openreview.net/forum?id=2A2H1qVcPt",
   "arxiv": "",
   "bibtex": "",
